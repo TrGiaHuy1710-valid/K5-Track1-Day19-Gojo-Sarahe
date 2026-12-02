@@ -1,0 +1,16 @@
+# AI Support Log
+
+Nhật ký dùng AI của cả nhóm. Mỗi dòng ghi rõ ai dùng, dùng vào việc gì, AI sai ở đâu, nhóm sửa thế nào.
+
+| Ai dùng | Dùng AI để làm gì | Điểm sai / hời hợt của AI | Nhóm đã tự sửa thế nào |
+|---|---|---|---|
+| Đinh Hoàng Phong | Chặng 1: AI đọc Insight Summary ngày 17, rút 3 insight từ dòng của Phong ở §4.1, soạn nháp Hypothesis Problem, bằng chứng và ẩn số | Insight chỉ dựa trên 1 phỏng vấn, vì §4.3 ngày 17 còn trống. Quote còn chữ [?] chưa nghe lại | Nhóm cần rà lại câu giả thuyết, và Huy cần bổ sung insight của mình |
+| Đinh Hoàng Phong | Chặng 2: AI đối chiếu Parking Lot với giả thuyết, soạn Comparison Contract, ba option A/B/C, Distance Check, và tạo fixture chat giả lập kèm đáp án | Nguyên lý "Teardown" do AI tự nêu ở mức chung, chưa đối chiếu với bài Teardown thật của lớp. Fixture là dữ liệu giả lập, có thể chưa giống chat thật của nhóm Hoàn | Nhóm cần đối chiếu với bài Teardown đã học, và xem lại fixture có sát thực tế không |
+| Đinh Hoàng Phong | Chặng 3: AI chọn điểm tương tác then chốt, soạn Decision Table 4 trụ cột cho A/B/C, Feedback & Data Check | Các câu chữ trên giao diện và ngưỡng "chắc chắn" của C do AI tự đặt, chưa thử với người dùng | Kiểm tra lại khi thử prototype ở chặng sau |
+| Đinh Hoàng Phong | Sau khi Huy đẩy phần của mình lên repo ngày 17: AI cập nhật Chặng 1 theo Insight Summary đầy đủ (trích nguyên văn 3 insight, thêm bằng chứng của Tâm và bằng chứng ngược của người 2), và dùng Insight 2 để bỏ phần nhắc việc ở Chặng 2 | Bản Chặng 1 trước đó do AI tự rút 3 insight từ 1 phỏng vấn, chưa phải insight chính thức của nhóm | Đã thay bằng nguyên văn §4.3 ngày 17 |
+| Đinh Hoàng Phong | Chặng 4: AI (Claude Code) dựng prototype HTML gồm màn hình bối cảnh, màn hình kết quả, Option B, Option C và kết quả AI dựng sẵn; chạy thử luồng bấm bằng script; soạn Annotation | Kết quả AI dựng sẵn do AI tự viết, kể cả 2 lỗi cố ý; chưa thử trên trình duyệt thật bằng mắt | Phong và Huy bấm thử trên trình duyệt trước buổi test; Huy dựng Option A |
+| Đinh Hoàng Phong | Chặng 5: AI soạn câu hỏi bối cảnh, Outcome Task, kịch bản buổi thử, bảng 7 hành vi áp vào prototype và phiếu quan sát | Câu hỏi bối cảnh vẫn là câu hỏi có/không theo khung đề, dễ nhận câu trả lời chung chung | Thêm câu neo "Lần gần nhất là khi nào?" (bài học ngày 17) |
+| Đinh Hoàng Phong | Chặng 6: AI chuẩn bị khung: phân vai, 3 Feedback Note trống, bảng tổng hợp trống, bảng "cách đọc kết quả" | AI **không** điền kết quả thử. Bảng "cách đọc kết quả" là giả định AI đề xuất trước khi thử | Nhóm tự điền sau khi thử thật; xem lại bảng giả định trước buổi thử |
+| Đinh Hoàng Phong | Chạy thử prototype trên trình duyệt thật (Playwright), khổ máy tính và điện thoại | Bản AI dựng trước đó thiếu khai báo `charset` (mở file trên máy thì vỡ tiếng Việt), gắn nhầm nhãn "gộp từ 2 tin", bảng kết quả bị chật trên điện thoại | Đã sửa 6 lỗi, chạy lại kiểm tra luồng bấm |
+| Đinh Hoàng Phong | Tái cấu trúc repo theo hướng dẫn nộp bài: tách README theo chặng thành README 6 mục và các file bắt buộc | AI ghi đè README nhiều lần mà giữ mã hoá UTF-16 của file gốc, nên README đã push có thể hiển thị sai | Chuyển toàn bộ sang UTF-8 khi tách file |
+| Trịnh Gia Huy | … *(Huy bổ sung: dựng Option A, phiên thử 2 và 3)* | … | … |
