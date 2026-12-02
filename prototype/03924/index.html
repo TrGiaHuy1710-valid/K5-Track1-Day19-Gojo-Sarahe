@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhiNhanh · Bối cảnh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="shared.js"></script>
+<script>
+'use strict';
+const ORDERS = ['123', '231', '312'];
+let order = nav().o;
+function render() {
+  const all = readMetrics();
+  document.getElementById('app').innerHTML = `<header class="top"><div><div class="brand">GhiNhanh · extension ghi nhanh</div><div class="step">Bước 1/3 · Bối cảnh chung cho cả 3 prototype</div></div></header>
+  <div class="grid2"><div class="stack">
+    <h1>Tuần của ${PERSONA}</h1>
+    <div class="card task"><span class="lbl">Nhiệm vụ của bạn</span>${TASK_TEXT}</div>
+    <div class="card"><h2>Mô tả bản thân Nam đã nhập khi cài extension</h2>
+      <p class="mute">Giống như một "system prompt" về bản thân: mình là ai, lịch thế nào, ưu tiên gì.</p>
+      <p>${PROFILE_TEXT.map(esc).join('<br>')}</p></div>
+    <div class="opts">${[...order].map((o, i) => `<div class="optrow${i === 0 ? ' cur' : ''}"><span class="n">${i + 1}</span><span>Cách ${i + 1}</span></div>`).join('')}</div>
+    <a class="btn" style="display:inline-block;text-decoration:none;background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600" href="p${order[0]}.html?o=${order}&i=0">Bắt đầu cách 1</a>
+    <details><summary class="mute">Dành cho người điều phối</summary>
+      <label class="f">Thứ tự thử cho tester này<select id="ord">${ORDERS.map(o => `<option value="${o}"${o === order ? ' selected' : ''}>P${o.split('').join(' → P')}</option>`).join('')}</select></label>
+      <p class="mute" style="margin-top:8px">Đổi thứ tự giữa các tester để giảm hiệu ứng "làm lần sau quen hơn". Số liệu đã lưu: ${Object.keys(all).join(', ') || 'chưa có'}.</p>
+      <button class="sm" id="clr">Xoá số liệu của tester trước</button></details>
+  </div>
+  <div class="ext"><div class="ext-h"><span>🗒 GhiNhanh</span><span class="mute">${NOTES.length} ghi chú tuần này</span></div><div class="ext-b">
+    ${NOTES.map(n => `<div class="note"><b>${esc(n.text)}</b><br><span class="t">${esc(n.at)}</span></div>`).join('')}
+  </div></div></div>`;
+  document.getElementById('ord').onchange = e => { order = e.target.value; render(); };
+  document.getElementById('clr').onclick = () => { clearMetrics(); render(); };
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+/* Bố cục kiểu Microsoft To Do: sidebar · danh sách · chi tiết. Flat, màu chính teal, icon SVG.
+   Dùng token của shared.css, chỉ đổi màu nhấn và thêm token cho Team. */
+:root{--acc:light-dark(#0f766e,#2dd4bf);--accink:light-dark(#ffffff,#04201d);--src:light-dark(#e6f4f2,#10302c);
+  --team:light-dark(#6d28d9,#c4b5fd);--teambg:light-dark(#f1ebfe,#2a2140);--card:light-dark(#ffffff,#18191d);
+  --page:light-dark(#f4f6f7,#0f1012);--side:light-dark(#eef1f2,#141518);--sel:light-dark(#dff1ee,#16302c);--late:light-dark(#b91c1c,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--page)}
+.ic{width:20px;height:20px;flex:none}
+.ic.fill{fill:currentColor}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){button,.trow,.nav a{transition:background-color .15s ease,border-color .15s ease,color .15s ease}}
+
+/* thanh prototype trên cùng */
+.proto{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px max(16px,2vw);background:var(--ink);color:var(--bg);font-size:14px}
+.proto b{font-weight:600}
+.proto .row{gap:6px}
+.proto button,.proto a.btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 45%,transparent);min-height:34px;font-size:14px;padding:4px 12px;text-decoration:none}
+.taskhint{background:var(--src);padding:10px max(16px,2vw);font-size:14px;border-bottom:1px solid var(--line)}
+
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100dvh - 50px)}
+.app.has-detail{grid-template-columns:250px minmax(0,1fr) 370px}
+
+/* sidebar */
+.side{background:var(--side);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.me{display:flex;gap:10px;align-items:center;padding:4px 8px 12px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--accink);font-weight:700;flex:none}
+.avatar.sm{width:26px;height:26px;font-size:12px}
+.avatar.t{background:var(--team);color:var(--bg)}
+.me .n{font-weight:600}
+.me .r{font-size:13px;color:var(--mute)}
+.search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);margin:0 4px 8px}
+.search input{border:0;background:transparent;padding:8px 0;font-size:15px}
+.search input:focus-visible{outline:none}
+.search:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:8px;min-height:44px;font-size:15px;color:var(--ink)}
+.nav button:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.nav button[aria-current=page]{background:var(--sel);font-weight:600}
+.nav button[aria-current=page] .ic{color:var(--acc)}
+.nav .cnt{margin-left:auto;font-size:13px;color:var(--mute)}
+.nav .cnt.w{color:var(--warn);font-weight:600}
+.nav hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+
+/* danh sách chính */
+.main{display:flex;flex-direction:column;min-width:0;padding:22px max(16px,2.4vw) 0}
+.mhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.mhead h1{font-size:clamp(26px,3vw,34px);margin:0}
+.mhead .sub{color:var(--mute);font-size:14px;margin-top:4px}
+.mbody{flex:1;padding-bottom:18px}
+.sec{margin-top:18px}
+.sec>h2,.sec>summary{font-size:15px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+details.sec{border:0;padding:0}
+details.sec>summary{cursor:pointer;list-style:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"›";display:inline-block;width:14px;transition:transform .15s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+.list{display:flex;flex-direction:column;gap:4px}
+.trow{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 6px 4px 4px;min-height:58px}
+.trow:hover{border-color:var(--mute)}
+.trow.sel{border-color:var(--acc);background:var(--sel)}
+.trow.draft{border-style:dashed}
+.trow.pend{border-left:4px solid var(--warn)}
+.trow.done .tt{text-decoration:line-through;color:var(--mute)}
+.ibtn{border:0;background:transparent;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:8px;color:var(--mute)}
+.ibtn:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ibtn.on{color:var(--acc)}
+.circle{width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center}
+.circle.ok{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.circle .ic{width:14px;height:14px}
+.tbody{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:8px 4px;min-height:44px;color:var(--ink);display:block}
+.tt{font-size:15px;font-weight:500;display:block}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute);margin-top:2px;align-items:center}
+.meta .late{color:var(--late);font-weight:600}
+.tag.team{background:var(--teambg);color:var(--team)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;padding-right:4px}
+.addbar{position:sticky;bottom:0;background:var(--page);padding:10px 0 14px}
+.addbar form{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 6px 4px 12px}
+.addbar input{border:0;background:transparent;font-size:15px;padding:10px 0}
+.addbar input:focus-visible{outline:none}
+.addbar form:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.banner{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--src);border-radius:10px;padding:10px 14px;font-size:14px}
+.banner.paused{background:var(--soft)}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px}
+.chiprow .chip{min-height:36px}
+.msgrow{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.msgrow .b{flex:1;min-width:0;font-size:14px}
+.empty{color:var(--mute);font-size:14px;padding:10px 4px}
+
+/* khung chi tiết */
+.detail{background:var(--side);border-left:1px solid var(--line);padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.dtitle{display:flex;gap:6px;align-items:flex-start}
+.dtitle textarea{font-size:18px;font-weight:600;min-height:52px;border:0;background:transparent;padding:8px 4px;resize:vertical}
+.dfield{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--line)}
+.dfield:first-child{border-top:0}
+.dfield>span{font-size:13px;color:var(--mute)}
+.dfoot{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px;margin-top:auto}
+.dclose{align-self:flex-end}
+
+/* lịch tuần */
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute);align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.calwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.cal{display:grid;grid-template-columns:46px repeat(7,minmax(104px,1fr));min-width:780px}
+.cal .dh{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:8px 6px;font-size:13px;font-weight:600;text-align:center;z-index:2}
+.cal .dh.today{color:var(--acc)}
+.cal .hrs{position:relative}
+.cal .hr{position:absolute;right:6px;font-size:11px;color:var(--mute);transform:translateY(-50%)}
+.cal .col{position:relative;border-left:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% var(--hh)}
+.blk2{position:absolute;left:3px;right:3px;border-radius:6px;padding:2px 6px;font-size:12px;line-height:1.25;overflow:hidden;border:0;text-align:left;min-height:0;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
+.blk2.me{background:var(--src);border-left:3px solid var(--acc)}
+.blk2.team{background:var(--teambg);border-left:3px solid var(--team)}
+.blk2.busy{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px);color:var(--mute);cursor:default;border-left:3px solid var(--line)}
+.blk2.selb{outline:2px solid var(--acc);outline-offset:1px}
+.blk2 b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-weight:600;overflow:hidden}
+.blk2 .t{color:var(--mute);font-size:11px}
+.blk2.tiny{flex-direction:row;align-items:center;font-size:11px;padding:0 6px}
+.blk2.tiny b{-webkit-line-clamp:1}
+.blk2.tiny .t{display:none}
+.agenda{display:none}
+
+@media (max-width:1100px){.app.has-detail{grid-template-columns:220px minmax(0,1fr) 330px}}
+@media (max-width:900px){
+  .app,.app.has-detail{grid-template-columns:minmax(0,1fr);padding-bottom:68px}
+  .side{display:none}
+  .detail{position:fixed;inset:0;z-index:20;overflow-y:auto;border:0}
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(6,1fr);background:var(--side);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:8px 2px;min-height:56px;color:var(--mute);border-radius:0}
+  .bnav button[aria-current=page]{color:var(--acc);font-weight:600}
+  .cal-desk{display:none}
+  .agenda{display:grid;gap:10px}
+  .addbar{bottom:68px}
+  .trow{flex-wrap:wrap}
+  .trow .tbody{flex:1 1 calc(100% - 100px)}
+  .trow .acts{order:3;width:100%;padding:0 0 8px 50px}
+}
+@media (min-width:901px){.bnav{display:none}}
+
+.toastx{position:fixed;left:24px;bottom:24px;z-index:30;max-width:min(520px,92vw);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toastx button{background:transparent;color:var(--bg);border-color:var(--bg)}
+@media (max-width:900px){.toastx{left:12px;right:12px;bottom:80px}}
