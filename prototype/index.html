@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Gom việc nhóm</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,6 +55,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .flag b{color:var(--warn)}
 .fields{display:grid;gap:8px;grid-template-columns:1fr}
 @media(min-width:620px){.fields{grid-template-columns:minmax(0,3fr) minmax(0,1.4fr) minmax(0,1.6fr)}}
+.cols .fields{grid-template-columns:1fr 1fr}
+.cols .fields label:first-child{grid-column:1/-1}
+table.res{table-layout:fixed}
+@media(max-width:600px){table.res,table.res tbody{display:block;width:100%}table.res colgroup{display:none}}
 label.f{display:block;font-size:13px;color:var(--mute)}
 input[type=text],textarea,select{font:inherit;font-size:16px;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 textarea{min-height:76px}
@@ -134,7 +139,7 @@ const AI=[
 {id:'i1',title:'Slide demo sprint 2',due:'17h T5 3/12',owner:'Cả nhóm (mỗi người phần mình)',src:[2],sure:1,at:'T2 23/11 09:05'},
 {id:'i2',title:'Fix lỗi đăng nhập Google',due:'T2 30/11',owner:'Đức',src:[5,6],flag:'Hạn suy ra từ "trước buổi họp tới". AI đoán là buổi họp T2 30/11 (hôm nay).',at:'T3 24/11 08:40'},
 {id:'i3',title:'Viết tài liệu API cho các endpoint chính',due:'T6 4/12',owner:'Lan',src:[11,22],sure:1,change:'2/12 → 4/12, theo tin Zalo T6 27/11 16:45',old:'T4 2/12',at:'T4 25/11 10:05'},
-{id:'i4',title:'Gửi form đăng ký phòng lab cho thầy',due:'T2 30/11',owner:'',src:[15,16],flag:'Không ai nhận việc này. "Cuối tháng" AI hiểu là 30/11. Gộp từ 2 tin ở 2 kênh.',q:'Anh Khôi ơi, form đăng ký phòng lab anh muốn bạn nào trong nhóm gửi ạ? Hạn là hết hôm nay 30/11 đúng không anh?',at:'T5 26/11 11:00'},
+{id:'i4',title:'Gửi form đăng ký phòng lab cho thầy',due:'T2 30/11',owner:'',src:[15,16],dup:1,flag:'Không ai nhận việc này. "Cuối tháng" AI hiểu là 30/11. Gộp từ 2 tin ở 2 kênh.',q:'Anh Khôi ơi, form đăng ký phòng lab anh muốn bạn nào trong nhóm gửi ạ? Hạn là hết hôm nay 30/11 đúng không anh?',at:'T5 26/11 11:00'},
 {id:'iF',title:'Thử Figma cho mockup',due:'',owner:'Cả nhóm',src:[18],flag:'Có thể chỉ là gợi ý: tin nhắn ghi "không bắt buộc".',at:'T5 26/11 15:00'},
 {id:'i6',title:'Cập nhật README repo',due:'',owner:'Cả nhóm',src:[21],flag:'Tin nhắn không nói hạn.',q:'Anh Khôi ơi, phần cập nhật README anh cần xong trước khi nào ạ?',at:'T6 27/11 09:00'}];
 const USED=new Set(AI.flatMap(a=>a.src));
@@ -213,7 +218,7 @@ function optB(){
   <p>AI tìm được <b>${B.items.length} việc</b>. Duyệt từng mục: <b>Giữ</b> hoặc <b>Bỏ</b>, sửa trực tiếp nếu cần. Mục có viền vàng là chỗ AI không chắc.</p>
   ${B.read<30?`<div class="flag"><b>Đã dừng ở tin ${B.read}/30.</b> Các mục đã tìm được vẫn giữ nguyên. <button class="sm" data-a="bgo">Gom tiếp phần còn lại</button></div>`:''}
   <div class="stack">${all.map(it=>`<div class="item${it.flag?' warn':''}${it.kept===false?' rej':''}">
-    <div class="row between"><span>${it.by==='user'?'<span class="tag">Bạn thêm</span>':'<span class="tag ai">AI đề xuất</span>'} ${it.src.length>1?`<span class="tag">gộp từ ${it.src.length} tin</span>`:''}</span>
+    <div class="row between"><span>${it.by==='user'?'<span class="tag">Bạn thêm</span>':'<span class="tag ai">AI đề xuất</span>'} ${it.dup?`<span class="tag">gộp từ ${it.src.length} tin</span>`:''}</span>
     <span class="row"><button class="sm ${it.kept===true?'on-ok':''}" data-a="keep" data-id="${it.id}" aria-pressed="${it.kept===true}">${it.kept===true?'✓ Đã giữ':'Giữ'}</button><button class="sm ${it.kept===false?'on-no':''}" data-a="rej" data-id="${it.id}" aria-pressed="${it.kept===false}">${it.kept===false?'Đã bỏ · Hoàn tác':'Bỏ'}</button></span></div>
     ${it.flag?`<div class="flag"><b>Cần kiểm tra:</b> ${esc(it.flag)}</div>`:''}
     ${it.change?`<div class="flag"><b>Hạn đã đổi:</b> ${esc(it.change)}</div>`:''}
@@ -225,6 +230,7 @@ function optB(){
 function bTick(){
   const B=S.B;B.read++;
   AI.forEach(a=>{if(Math.max(...a.src)<=B.read&&!B.items.find(x=>x.id===a.id))B.items.push({...clone(a),kept:null});});
+  B.items.sort((x,y)=>x.src[0]-y.src[0]);
   if(B.read>=30){clearInterval(timer);timer=null;B.phase='review';}
   render();
 }
@@ -260,7 +266,7 @@ function result(){
   if(sent){const last=S.idx>=S.order.length-1;return `<h1>Đã gửi danh sách cho team</h1><p class="mute">Giả lập: prototype không gửi thật.</p>
     <div class="card"><p>Bạn đã xong Option ${o}.</p><button class="pri" data-a="next">${last?'Hoàn tất':'Tiếp theo: Option '+S.order[S.idx+1]+' →'}</button></div>`;}
   return `<h1>Danh sách việc tuần này</h1><p>Kiểm tra lần cuối. Sửa trực tiếp nếu cần, rồi gửi cho team.</p>
-  <div class="scroll"><table class="stack-t"><thead><tr><th>Việc</th><th>Hạn</th><th>Người phụ trách</th><th></th></tr></thead><tbody>
+  <div class="scroll"><table class="stack-t res"><colgroup><col style="width:40%"><col style="width:15%"><col style="width:27%"><col style="width:150px"></colgroup><thead><tr><th>Việc</th><th>Hạn</th><th>Người phụ trách</th><th></th></tr></thead><tbody>
   ${R.map(it=>`<tr><td><input type="text" aria-label="Việc" data-s="R" data-id="${it.id}" data-f="title" value="${esc(it.title)}"></td><td><input type="text" aria-label="Hạn" data-s="R" data-id="${it.id}" data-f="due" value="${esc(it.due)}" placeholder="chưa có hạn"></td><td><input type="text" aria-label="Người phụ trách" data-s="R" data-id="${it.id}" data-f="owner" value="${esc(it.owner)}" placeholder="chưa có người"></td>
   <td><div class="row" style="flex-wrap:nowrap">${it.src.length?`<button class="sm" data-a="rsrc" data-id="${it.id}">${it.so?'Ẩn nguồn':'Nguồn'}</button>`:''}<button class="sm" data-a="rdel" data-id="${it.id}">Bỏ</button></div></td></tr>
   ${it.so?`<tr><td colspan="4">${srcHTML(it.src)}</td></tr>`:''}`).join('')||'<tr><td colspan="4" class="mute">Danh sách trống.</td></tr>'}
