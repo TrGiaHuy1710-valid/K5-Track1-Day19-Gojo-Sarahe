@@ -113,16 +113,16 @@ Cả 3 cùng phục vụ một người dùng (sinh viên điều phối nhóm d
 
 ### Đinh Hoàng Phong — 04090
 
-- **Option phụ trách:** B và C, cùng màn hình bối cảnh chung và màn hình kết quả chung của prototype (dựng với Claude Code, xem [ai-support-log.md](ai-support-log.md)).
+- **Option phụ trách:** B và C, cùng màn hình bối cảnh chung và màn hình kết quả chung của prototype. Sau đó dựng thêm A, vì Huy làm một bộ prototype khám phá khác (xem [prototype-link.md](prototype-link.md), mục 4.1). Tất cả dựng với Claude Code, xem [ai-support-log.md](ai-support-log.md).
 - **Human–AI Decision Table:** soạn bảng 4 trụ cột cho cả A, B, C (với AI hỗ trợ), gồm quy tắc Act / Ask / Don't Act và cơ chế phục hồi.
-- **Hỗ trợ đồng đội:** chuẩn bị bộ dữ liệu thử và đáp án dùng chung, chừa sẵn hàm `optA()` và hướng dẫn để Huy dựng Option A trong cùng file, soạn kịch bản thử và khung Feedback Note cho cả 3 phiên.
+- **Hỗ trợ đồng đội:** chuẩn bị bộ dữ liệu thử và đáp án dùng chung, soạn kịch bản thử và khung Feedback Note cho cả 3 phiên.
 - **Phiên thử dẫn:** phiên 1 với Nguyễn Công Hoàn ([prototype-feedback-04090.md](prototype-feedback-04090.md)).
 
 > *Phong rà lại và viết lại đoạn này theo ý mình trước khi nộp.*
 
 ### Trịnh Gia Huy — 03924
 
-- **Option phụ trách:** A (người tự gom).
+- **Option phụ trách:** … *(Ban đầu Huy được giao A. Huy đã dựng bộ prototype khám phá P1/P2/P3 ở [prototype/03924/](prototype/03924/README.md); A trong bộ kiểm thử do Phong dựng.)*
 - **Human–AI Decision Table:** …
 - **Hỗ trợ đồng đội:** …
 - **Phiên thử dẫn:** phiên 2 với Nguyễn Văn Tâm và phiên 3 với P-03924-2 ([prototype-feedback-03924.md](prototype-feedback-03924.md)).

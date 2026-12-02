@@ -65,7 +65,7 @@ Theo timeline chuẩn 20 phút của Chặng 6 (xem mục 6.2 bên dưới). Kh�
 
 ### 5.5 Trước buổi thử: còn thiếu gì
 
-- [ ] **Option A của Huy.** Chưa có A thì tester gặp nút "Bỏ qua", và phiếu thiếu cột A
+- [x] **Option A:** đã có trong prototype, đủ A, B, C
 - [ ] Hẹn lịch với tester: Hoàn (đã có liên hệ), cùng 1–2 người cùng vai trò (sinh viên điều phối việc nhóm)
 - [ ] Mở sẵn Feedback Note của phiên mình (`prototype-feedback-<mã học viên>.md`)
 
@@ -86,7 +86,7 @@ Theo timeline chuẩn 20 phút của Chặng 6 (xem mục 6.2 bên dưới). Kh�
 - Huy dẫn 2 phiên vì ngày 17 Huy đã phỏng vấn 2 người.
 - Phiên 1 và 2 có thể chạy **song song** trên 2 máy, vì link prototype mở độc lập trên từng máy.
 - **Rủi ro phiên 3:** ngày 17 chưa hỏi tên và chưa xin liên hệ của P-03924-2. Nếu không tìm lại được, Huy thay bằng một sinh viên điều phối việc nhóm và ghi rõ là người thay thế. Theo ngày 17, người này ghi chú gọn và đã dùng lịch, nên là tester tốt để **tìm bằng chứng ngược**.
-- Tester nào cũng thử đủ A, B và C, kể cả tester của Huy, người dựng A.
+- Tester nào cũng thử đủ A, B và C.
 
 ### 6.2 Timeline 20 phút một phiên
 

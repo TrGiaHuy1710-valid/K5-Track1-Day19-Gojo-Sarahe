@@ -60,6 +60,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 table.res{table-layout:fixed}
 @media(max-width:600px){table.res,table.res tbody{display:block;width:100%}table.res colgroup{display:none}}
 label.f{display:block;font-size:13px;color:var(--mute)}
+.alist{max-height:min(72vh,680px);overflow-y:auto;border:1px solid var(--line);border-radius:10px}
+.arow{padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.arow.on{background:var(--soft)}
+.arow input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.sticky{position:sticky;top:12px;align-self:start}
 input[type=text],textarea,select{font:inherit;font-size:16px;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 textarea{min-height:76px}
 .src{background:var(--src);border-radius:6px;padding:7px 10px;font-size:14px;margin-top:8px}
@@ -152,6 +157,7 @@ let S,timer=null,uid=0;
 function fresh(order){
   return {order:order||'ABC',idx:0,screen:'home',open:{},reset:false,
     m:{A:{},B:{},C:{}},
+    A:{sel:{},seen:{},scroll:0},
     B:{phase:'setup',read:0,items:[],extra:[]},
     C:{paused:false,list:AI.filter(a=>a.sure).map(a=>({...clone(a),by:'auto'})),queue:AI.filter(a=>!a.sure).map(a=>({...clone(a),st:'wait'})),
        undone:[],log:AI.map(a=>[a.at,a.sure?`Tự thêm "${a.title}"`:`Đưa "${a.title}" vào hàng chờ xác nhận`]).concat([['T6 27/11 16:45','Đổi hạn "Viết tài liệu API" từ 2/12 sang 4/12']])},
@@ -196,11 +202,28 @@ function home(){
 }
 
 // ---------- Option A: Huy dựng ----------
+// Không có suy luận: ô "Việc" chỉ chép nguyên văn tin đã tick; hạn và người do người dùng tự gõ.
+const aSel=()=>M.map(m=>S.A.sel[m[0]]).filter(x=>x&&x.on);
+const aSum=()=>{const sel=aSel();return `<h2>Danh sách đang gom (${sel.length})</h2>`+(sel.map(it=>`<div class="msg" style="padding-inline:0"><b>${esc(it.title)||'(chưa có tên việc)'}</b><br><span class="mute">Hạn: ${esc(it.due)||'chưa có'} · Người: ${esc(it.owner)||'chưa có'}</span></div>`).join('')||'<p class="mute">Chưa tick tin nào.</p>');};
 function optA(){
-  // TODO(Huy): thay khối này bằng Option A (người tự đánh dấu tin là việc, không có AI).
-  // Dùng lại: chatHTML, fields('A', it), srcHTML, rawChat. Khi xong gọi finish('A', items).
-  return `<h1>Option A · ${OPT.A}</h1><div class="card"><p>Option A đang được dựng (phần của Huy).</p>
-  <button data-a="skipA">Bỏ qua, sang option tiếp theo</button></div>`;
+  const seen=Object.keys(S.A.seen).length;
+  return `<h1>Option A · ${OPT.A}</h1>
+  <p class="mute"><b style="color:var(--ink)">Không có AI.</b> Đọc tin nhắn của 2 kênh theo thời gian, tick vào tin nào là việc, rồi tự ghi hạn và người phụ trách. Hệ thống chỉ gom các tin bạn đã tick thành danh sách.</p>
+  <div class="cols"><div class="alist" id="alist">${M.map(m=>{const it=S.A.sel[m[0]],on=it&&it.on;return `<div class="arow${on?' on':''}" data-mid="${m[0]}">
+    <label class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:10px"><input type="checkbox" data-a="amark" data-m="${m[0]}"${on?' checked':''} aria-label="Là việc"><span><span class="tag">${CH[m[1]]}</span> <b>${esc(m[3])}</b> <span class="t">${esc(m[2])}</span><br>${esc(m[4])}</span></label>
+    ${on?`<div style="margin:8px 0 0 30px">${fields('A',it)}</div>`:''}</div>`;}).join('')}</div>
+  <div class="sticky"><div class="card"><p class="mute" id="aseen">Đã xem ${seen}/30 tin</p><div class="bar"><i id="abar" style="width:${seen/30*100}%"></i></div>
+  <div id="asum">${aSum()}</div><button class="pri" data-a="adone" style="margin-top:10px">Xong, xem danh sách →</button></div></div></div>`;
+}
+let io=null;
+function afterA(){
+  if(io){io.disconnect();io=null;}
+  if(typeof IntersectionObserver==='undefined'||S.screen!=='opt'||cur()!=='A')return;
+  const list=document.getElementById('alist');if(!list)return;
+  list.scrollTop=S.A.scroll;list.addEventListener('scroll',()=>{S.A.scroll=list.scrollTop;});
+  io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)S.A.seen[e.target.dataset.mid]=1;});
+    const n=Object.keys(S.A.seen).length,t=document.getElementById('aseen');if(t){t.textContent=`Đã xem ${n}/30 tin`;document.getElementById('abar').style.width=n/30*100+'%';}},{root:list,threshold:.6});
+  list.querySelectorAll('.arow').forEach(r=>io.observe(r));
 }
 
 // ---------- Option B ----------
@@ -289,16 +312,18 @@ function endScreen(){
 function render(){
   let body=S.screen==='home'?home():S.screen==='end'?endScreen():(S.screen==='result'||S.screen==='sent')?result():({A:optA,B:optB,C:optC})[cur()]();
   app.innerHTML=head()+body;
+  afterA();
 }
 function finish(o,items){S.m[o].t1=Date.now();S.R[o]=items.map(it=>({id:it.id,title:it.title,due:it.due,owner:it.owner,src:it.src||[]}));S.screen='result';S.confirm=false;S.removed=null;render();scrollTo(0,0);}
 window.finish=finish;
-function find(s,id){if(s==='B')return S.B.items.concat(S.B.extra).find(x=>x.id===id);if(s==='C')return S.C.queue.concat(S.C.list).find(x=>x.id===id);if(s==='R')return S.R[cur()].find(x=>x.id===id);}
+function find(s,id){if(s==='A')return Object.values(S.A.sel).find(x=>x.id===id);if(s==='B')return S.B.items.concat(S.B.extra).find(x=>x.id===id);if(s==='C')return S.C.queue.concat(S.C.list).find(x=>x.id===id);if(s==='R')return S.R[cur()].find(x=>x.id===id);}
 function startOpt(){S.screen='opt';S.m[cur()].t0=Date.now();render();scrollTo(0,0);}
 const A={
   reset(){if(!S.reset){S.reset=true;render();setTimeout(()=>{if(S.reset){S.reset=false;render();}},3500);return;}A.hardreset();},
   hardreset(){clearInterval(timer);timer=null;const o=S.order;S=fresh(o);render();scrollTo(0,0);},
   start(){startOpt();},
-  skipA(){S.m.A.t1=Date.now();S.R.A=null;A.next();},
+  amark(d){const id=+d.m,m=byId(id),it=S.A.sel[id];if(it)it.on=!it.on;else S.A.sel[id]={id:'a'+id,title:m[4],due:'',owner:'',src:[id],on:true};render();},
+  adone(){finish('A',aSel());},
   next(){if(S.idx>=S.order.length-1){S.screen='end';render();return;}S.idx++;startOpt();},
   bgo(){S.B.phase='loading';render();timer=setInterval(bTick,90);},
   bstop(){clearInterval(timer);timer=null;S.B.phase='review';render();},
@@ -327,7 +352,7 @@ const A={
   send(){S.screen='sent';S.confirm=false;S.removed=null;render();scrollTo(0,0);}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;const f=A[b.dataset.a];if(f){if(b.dataset.a!=='reset')S.reset=false;f(b.dataset);}});
-app.addEventListener('input',e=>{const t=e.target;if(t.dataset.s){const it=find(t.dataset.s,t.dataset.id);if(it)it[t.dataset.f]=t.value;}});
+app.addEventListener('input',e=>{const t=e.target;if(t.dataset.s){const it=find(t.dataset.s,t.dataset.id);if(it)it[t.dataset.f]=t.value;if(t.dataset.s==='A'){const s=document.getElementById('asum');if(s)s.innerHTML=aSum();}}});
 app.addEventListener('change',e=>{if(e.target.id==='ord'){S.order=e.target.value;render();}});
 app.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.k)return;S.open[d.dataset.k]=d.open;const k=d.dataset.metric;if(d.open&&k&&S.screen!=='home'&&S.screen!=='end'){const m=S.m[cur()];m[k]=(m[k]||0)+1;}},true);
 render();

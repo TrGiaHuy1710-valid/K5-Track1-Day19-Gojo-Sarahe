@@ -5,7 +5,9 @@
 | A, B, C (một link, chọn thứ tự thử ở màn hình đầu) | **https://claude.ai/artifact/MPJWue5EoNN49A6DrbbQEZ** (đã mở "Anyone with the link") |
 | Dự phòng không cần mạng | Tải repo, mở [prototype/index.html](prototype/index.html) bằng trình duyệt |
 
-> Option A đang do Huy dựng. Trước khi có A, màn hình Option A chỉ có nút "Bỏ qua".
+> Cả 3 option A, B, C đã có trong cùng một link.
+>
+> Huy có thêm một bộ prototype khám phá riêng (P1/P2/P3, lập kế hoạch tuần) ở [prototype/03924/](prototype/03924/README.md). Bộ này **không** thuộc bộ A/B/C dùng để kiểm thử.
 
 ---
 
@@ -22,7 +24,9 @@
 | Màn hình 1 (bối cảnh chung) + màn hình 3 (kết quả chung) | Phong (dùng AI) | ✅ Xong |
 | Option B: AI nháp, người duyệt | Phong (dùng AI) | ✅ Xong |
 | Option C: AI tự theo dõi, hỏi khi không chắc | Phong (dùng AI) | ✅ Xong |
-| Option A: người tự gom | **Huy** | ⏳ Đang có khối giữ chỗ, tester bấm "Bỏ qua" được |
+| Option A: người tự gom | Phong (dùng AI) | ✅ Xong |
+
+**Option A ban đầu được giao cho Huy.** Huy đã dựng một bộ prototype khám phá khác (bài toán lập kế hoạch tuần, xem [prototype/03924/](prototype/03924/README.md)) thay vì A. Để kịp mốc cuối buổi, Phong dựng A theo đúng cơ chế đã chốt ở Chặng 2–3.
 
 **Vì sao B và C cùng một người dựng:** B và C dùng **chung một kết quả AI dựng sẵn**, nên mắc cùng các lỗi. Khi so sánh, chỉ có cơ chế Người – AI là khác nhau.
 - **Lỗi cố ý của AI:** bỏ sót việc "survey user" (tin #25, ghi tắt).
@@ -41,6 +45,7 @@
 - **Xuất phát chung:** cả 3 option bắt đầu từ màn hình 1 với cùng 30 tin.
 - **Fixture chân thực:** tin nhắn tiếng Việt kiểu chat thật, không dùng Lorem Ipsum.
 - **Recovery point:**
+  - **A:** bỏ tick để bỏ một việc, tick lại thì giữ nguyên những gì đã gõ.
   - **B:** Giữ/Bỏ đều bấm lại được để hoàn tác; có nút Dừng khi AI đang đọc.
   - **C:** hoàn tác từng mục, hoàn tác đổi hạn, tạm dừng theo dõi.
   - **Màn hình 3:** bỏ kèm hoàn tác, quay lại bước trước.
@@ -57,23 +62,21 @@
 
   Phần đủ việc / đúng hạn / mục thừa thì chấm tay bằng [fixture/answer-key.md](fixture/answer-key.md).
 
-### 4.3 Hướng dẫn cho Huy dựng Option A
+### 4.3 Option A trong prototype
 
-1. Tìm hàm `optA()` trong [prototype/index.html](prototype/index.html). Thay khối giữ chỗ bằng Option A. **Dựng trong cùng file** để giữ đúng 70% giống nhau: cùng màn hình 1, màn hình 3, font, màu, dữ liệu.
-2. Cơ chế A, theo Chặng 2 và 3:
-   - Hiện 30 tin gộp theo dòng thời gian, có nhãn kênh.
-   - Mỗi tin có ô "Là việc". Khi tick thì hiện 3 ô Việc / Hạn / Người để người tự gõ.
-   - **Không tự điền, không đoán gì.**
-   - Thanh tiến độ "Đã xem x/30 tin".
-   - Nút "Xong" gọi `finish('A', items)`, trong đó mỗi item là `{id, title, due, owner, src:[số tin]}`.
-3. Dùng lại các hàm có sẵn: `M` (dữ liệu), `CH` (tên kênh), `msgHTML`, `fields('A', it)`, `srcHTML`, `rawChat`, `esc`.
-4. Không làm A đẹp hơn hay xấu hơn B và C. Chỉ dùng các class CSS đã có.
-5. Sau khi sửa, gửi file cho Phong để đăng lại cùng link. Nếu Huy dựng A ở công cụ khác (ví dụ "my app" của AI Studio) thì tester phải đổi qua 2 link, và rủi ro không qua Gate 4 cao hơn.
+Cơ chế, theo Chặng 2 và 3:
+- **Dòng thời gian:** 30 tin của 2 kênh được gộp theo thời gian, có nhãn kênh. Danh sách cuộn riêng, kèm thanh tiến độ "Đã xem x/30 tin".
+- **Đánh dấu việc:** mỗi tin có một ô tick. Tick thì hiện 3 ô Việc / Hạn / Người phụ trách.
+  - Ô "Việc" chép nguyên văn tin nhắn để người dùng sửa cho gọn. **Đây là chép lại, không phải suy luận.**
+  - Ô Hạn và Người phụ trách để trống cho người tự gõ. **Không đoán gì.**
+- **Danh sách đang gom:** khung bên phải cập nhật ngay khi người dùng gõ.
+- **Kết thúc:** nút "Xong" dẫn sang màn hình 3, dùng chung với B và C.
+- **Giao diện:** dùng chung font, màu và thẻ với B và C, không làm A đẹp hơn hay xấu hơn.
 
 ### 4.4 Prototype Annotation (chỉ người điều phối đọc, không cho tester xem)
 
-**THÔNG TIN KIỂM THỬ: OPTION A** *(Huy hoàn thiện khi dựng xong)*
-- **Kỳ vọng tester sẽ:** đọc hết 30 tin, tick 6 tin là việc, tự gõ hạn và người, bấm Xong.
+**THÔNG TIN KIỂM THỬ: OPTION A**
+- **Kỳ vọng tester sẽ:** đọc hết 30 tin, tick các tin là việc (#2, #5, #11 hoặc #22, #15 hoặc #16, #21, #25), sửa tên việc cho gọn, tự gõ hạn và người, bấm Xong.
 - **Watch for:**
   - Có đọc lướt rồi bỏ sót việc #25 (ghi tắt) không?
   - Có phát hiện hạn việc API bị đổi (#22, ở kênh khác) không?
@@ -112,11 +115,11 @@
 
 ### 🚪 Gate 4: Test-ready
 
-- [x] Người lạ tự mở link, đọc bối cảnh, bấm "Bắt đầu", đi hết B và C rồi về màn hình đầu, không cần ai giải thích. Đã chạy thử toàn bộ luồng bấm (bằng script, không lỗi)
+- [x] Người lạ tự mở link, đọc bối cảnh, bấm "Bắt đầu", đi hết A, B, C rồi về màn hình đầu, không cần ai giải thích. Đã chạy thử toàn bộ luồng bấm (bằng script, không lỗi)
 - [x] Cùng màn hình 1, cùng màn hình 3, cùng fixture, cùng giao diện; chỉ màn hình 2 khác nhau
 - [x] Có điểm phục hồi nhìn thấy được và có đường reset
-- [ ] **Option A của Huy chưa xong.** Gate 4 chỉ đạt khi tester đi được đủ A, B, C
-- [ ] Kiểm tra chéo: Huy bấm thử B và C, Phong bấm thử A
+- [x] Đủ A, B, C trong cùng một link. Đã chạy thử luồng bấm cả 3 option (bằng script và trên trình duyệt, khổ máy tính và điện thoại)
+- [ ] Kiểm tra chéo: Huy bấm thử A, B, C một lượt trước buổi thử
 - [x] Phong mở chia sẻ link (menu Share), chọn "Anyone with the link"
 
 ---
