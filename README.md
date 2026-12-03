@@ -133,19 +133,24 @@ Cả 3 cùng phục vụ một người dùng (sinh viên điều phối nhóm d
 
 ## 5. Dữ liệu kiểm thử & Bài học
 
-> ⚠️ **Điền sau khi thử thật.** Chưa có phiên thử nào diễn ra; không có kết quả nào ở đây được viết trước.
+> Các phiên thử dùng bộ prototype **P1/P2/P3 của Huy** ([prototype/03924/](prototype/03924/README.md)). Phiên 2 và 3 đang chờ Huy điền.
 
 **Tóm tắt từng phiên** (mỗi người dẫn tự viết, chi tiết trong file phiếu):
 
-- **Phiên 1 (Phong, Hoàn):** …
+- **Phiên 1 (Phong, Hoàn), 10h30 ngày 3/12, thứ tự P1 → P2 → P3:** [prototype-feedback-04090.md](prototype-feedback-04090.md)
+  - **Bối cảnh:** Hoàn phải lục khá nhiều app để tìm tin giao việc. Lần gần nhất là hôm qua (2/12).
+  - **First Action:** ở P1 bấm "Thành việc" đầu tiên, rồi đọc tin nhắn trong nhóm.
+  - **Breakdown:** tưởng nút tick là để thêm thành việc, hoá ra là để đánh dấu hoàn thành việc.
+  - **Kiểm tra và kiểm soát:** có xem nguồn và tin gốc; chưa ưng thì sửa và bỏ. Hoàn hỏi 1 lần, về nút "Chốt kế hoạch" để xuất ra Google Calendar.
+  - **Chọn P2:** AI lọc ra các việc, chỉ cần chọn Giữ hoặc Bỏ là ra việc. Có những mục AI phân loại có thể không phải là việc.
 - **Phiên 2 (Huy, Tâm):** …
 - **Phiên 3 (Huy, P-03924-2):** …
 
 **Bảng tổng hợp 3 phiên:** [group-feedback-synthesis.md](group-feedback-synthesis.md), mục 6.3.
 
-- **Next Change (đúng một):** …
-- **Dữ kiện dẫn tới quyết định:** …
-- **Still Unproven:** …
+- **Next Change (đúng một):** Sửa nút tick, để người dùng không hiểu nhầm nút "hoàn thành việc" thành nút "thêm thành việc".
+- **Dữ kiện dẫn tới quyết định:** Phiên 1, Hoàn hiểu nhầm đúng chỗ này. Phiên 2, 3: …
+- **Still Unproven:** Hoàn có thật sự bị sót việc khi gom từ chat nhóm không (ẩn số Chặng 1). Hoàn phải lục nhiều app, nhưng chưa thấy một việc cụ thể nào đã bị sót.
 
 ---
 
