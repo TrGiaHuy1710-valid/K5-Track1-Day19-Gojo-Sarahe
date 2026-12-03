@@ -151,5 +151,6 @@ luật cứng + thuật toán xếp    người duyệt từng việc         ch
 | [shared.css](shared.css), [app.css](app.css) | Token và style; app.css là bố cục To Do, màu chính teal, sáng/tối |
 
 - Không gọi API, không có backend; "AI" là kết quả dựng sẵn để mọi tester thấy cùng một kết quả. Ghi chú mới tester tự gõ không được AI đọc (prototype ghi rõ điều này).
+- Giao diện mặc định **sáng** (không theo chế độ tối của hệ điều hành). Nút "Giao diện tối" ở thanh trên cùng để chuyển; lựa chọn nhớ trên máy đang dùng.
 - Số liệu cho người điều phối lưu trong trình duyệt (localStorage), chỉ trên máy đang thử.
 - Đã chạy thử toàn bộ luồng bấm của cả 3 prototype trên Chrome headless (Cá nhân, Team, Lịch, Chốt kế hoạch, chế độ nhóm, ngắt kết nối), không lỗi JS, không tràn ngang ở khổ 375px trên mọi mục; thử thuật toán với ôn thi 8h / 12h / 16h.

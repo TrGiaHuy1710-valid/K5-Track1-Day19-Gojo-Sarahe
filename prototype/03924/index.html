@@ -13,6 +13,7 @@
 <script src="shared.js"></script>
 <script>
 'use strict';
+try { document.documentElement.dataset.theme = localStorage.getItem('gn-theme') === 'dark' ? 'dark' : 'light'; } catch { document.documentElement.dataset.theme = 'light'; }
 const ORDERS = ['123', '231', '312'];
 let order = nav().o;
 function render() {

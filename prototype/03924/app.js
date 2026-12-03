@@ -7,6 +7,11 @@
    Lịch tuần = việc cá nhân + việc team thuộc vai trò của bạn, đã đủ thông tin (có thời lượng). */
 
 const MODE = Number(window.MODE) || 1;
+/* Giao diện: mặc định sáng; người dùng có thể chuyển tối, lựa chọn nhớ trên máy này. */
+const THEME_KEY = 'gn-theme';
+let THEME = 'light';
+try { THEME = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch { /* bỏ qua */ }
+document.documentElement.dataset.theme = THEME;
 const IC = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   star: '<path d="M12 3.2l2.7 5.6 6.1.8-4.4 4.3 1.1 6.1L12 17.1 6.5 20l1.1-6.1-4.4-4.3 6.1-.8z"/>',
@@ -22,6 +27,7 @@ const IC = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   msg: '<path d="M4 5h16v11H9l-5 4z"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
 };
 const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 
@@ -249,7 +255,7 @@ function viewCal() {
   }).join('');
   return `<div class="mhead"><div><h1>Lịch tuần 30/11–6/12</h1><div class="sub">Việc cá nhân và việc team của bạn (vai trò ${ROLE}), đã đủ thời lượng. Bấm một khối để xem vì sao nó ở đó.</div></div>
   ${S.confirm ? `<span class="row"><span>Xuất ${r.blocks.length} khối sang Google Calendar?</span><button class="pri" data-a="finish">Xuất</button><button data-a="noconfirm">Huỷ</button></span>` : `<button class="pri" data-a="confirm">Chốt kế hoạch</button>`}</div>
-  <div class="legend"><span><i class="sw" style="background:var(--src);border-left:3px solid var(--acc)"></i>Cá nhân</span><span><i class="sw" style="background:var(--teambg);border-left:3px solid var(--team)"></i>Team (của bạn)</span><span><i class="sw" style="background:var(--soft)"></i>Bận cố định</span>${kept}</div>
+  <div class="legend"><span><i class="sw" style="background:var(--src);border-left:3px solid var(--acc)"></i>Cá nhân</span><span><i class="sw" style="background:var(--teambg);border-left:3px solid var(--team)"></i>Team (của bạn)</span><span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);border:1px solid var(--line)"></i>Bận cố định</span>${kept}</div>
   ${waiting ? `<div class="banner" style="margin-top:10px"><span><b>${waiting}</b> mục còn chờ xử lý nên chưa có trên lịch.</span></div>` : ''}
   ${issues.length ? sec(`Chưa lên lịch được (${issues.length})`, `<div class="stack">${issues.join('')}</div>`) : ''}
   <div class="sec cal-desk"><div class="calwrap"><div class="cal" style="--hh:${HH}px"><div class="dh"></div>${DAYS.map(d => `<div class="dh${d.toDateString() === NOW.toDateString() ? ' today' : ''}">${dayLbl(d)}</div>`).join('')}<div class="hrs">${hours}</div>${cols}</div></div></div>
@@ -312,8 +318,8 @@ function render() {
   const cnt = k => k === 'me' && c.meW ? `<span class="cnt w">${c.meW} chờ</span>` : k === 'team' && c.teamW ? `<span class="cnt w">${c.teamW} chờ</span>` : k === 'cal' && c.cal ? `<span class="cnt w">${c.cal} vướng</span>` : c[k] ? `<span class="cnt">${c[k]}</span>` : '';
   const body = { today: viewToday, star: viewStar, me: viewMe, team: viewTeam, cal: viewCal, profile: viewProfile }[S.view]();
   const addable = ['today', 'star', 'me', 'team'].includes(S.view);
-  app.innerHTML = `<div class="proto"><span><b>Prototype ${MODE}: ${NAMES[MODE]}</b> · ${nv.pos}</span><span class="row"><a class="btn" href="index.html?o=${nv.o}">Bối cảnh</a><button data-a="reset">${S.armed ? 'Bấm lần nữa để làm lại' : 'Làm lại'}</button></span></div>
-  <div class="taskhint">${TASK_TEXT} <span class="mute">(nút Chốt kế hoạch ở mục Lịch)</span></div>
+  app.innerHTML = `<div class="proto"><span><b>Prototype ${MODE}: ${NAMES[MODE]}</b> · ${nv.pos}</span><span class="row"><button data-a="theme" aria-pressed="${THEME === 'dark'}">${icon(THEME === 'dark' ? 'sun' : 'moon')}${THEME === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}</button><a class="btn" href="index.html?o=${nv.o}">Bối cảnh</a><button data-a="reset">${S.armed ? 'Bấm lần nữa để làm lại' : 'Làm lại'}</button></span></div>
+  <div class="taskhint"><p>${TASK_TEXT}</p>${S.view !== 'cal' ? `<button class="sm pri" data-a="go" data-v="cal">${icon('cal')} Mở Lịch để chốt</button>` : ''}</div>
   <div class="app${S.sel ? ' has-detail' : ''}">
   <nav class="side" aria-label="Danh sách"><div class="me"><span class="avatar">N</span><span><span class="n">${ME}</span><br><span class="r">${ROLE} · nhóm dự án</span></span></div>
     <label class="search">${icon('search')}<span class="sr">Tìm việc</span><input type="search" id="q" placeholder="Tìm việc" value="${esc(S.q)}"></label>
@@ -335,6 +341,7 @@ function act(a, el) {
   const edit = () => { S.m.edits++; };
   switch (a) {
     case 'go': S.view = el.dataset.v; S.sel = null; scrollTo(0, 0); return true;
+    case 'theme': THEME = THEME === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = THEME; try { localStorage.setItem(THEME_KEY, THEME); } catch { /* bỏ qua */ } return true;
     case 'open': S.sel = id; S.whyOpen = false; S.m.src++; return true;
     case 'close': S.sel = null; return true;
     case 'tf': S.teamFilter = el.dataset.k; return true;

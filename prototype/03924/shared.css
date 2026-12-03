@@ -1,5 +1,6 @@
 /* Dùng lại token và style của prototype nhóm (prototype/index.html) để 3 prototype nhìn đồng bộ. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16171a,#ececef);--mute:light-dark(#5d6170,#a3a7b3);--line:light-dark(#dfe1e6,#2c2e35);--soft:light-dark(#f4f5f8,#1a1c21);--acc:light-dark(#1240e0,#7d9bff);--accink:light-dark(#ffffff,#0b0d14);--src:light-dark(#eef2ff,#1a2140);--warn:light-dark(#b45309,#f5b544);--warnbg:light-dark(#fff7e0,#2a2112);--ok:light-dark(#0f7a3d,#5fd18f);--okbg:light-dark(#e8f7ee,#13261b);--no:light-dark(#9a1c1c,#f08a8a)}
+/* Mặc định giao diện sáng (không theo hệ điều hành); bật tối bằng data-theme=dark. */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#1f2328,#ececef);--mute:light-dark(#4f5662,#a3a7b3);--line:light-dark(#d5dbe1,#2c2e35);--soft:light-dark(#f2f4f6,#1a1c21);--acc:light-dark(#1240e0,#7d9bff);--accink:light-dark(#ffffff,#0b0d14);--src:light-dark(#eef2ff,#1a2140);--warn:light-dark(#b45309,#f5b544);--warnbg:light-dark(#fff7e0,#2a2112);--ok:light-dark(#0f7a3d,#5fd18f);--okbg:light-dark(#e8f7ee,#13261b);--no:light-dark(#9a1c1c,#f08a8a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -95,7 +96,7 @@ th{font-size:13px;color:var(--mute);font-weight:500}
 .f3{display:grid;gap:8px;grid-template-columns:1fr}
 @media(min-width:620px){.f3{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)}}
 .dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(5.6em,auto);gap:6px}
-.why{font-size:13px;color:var(--mute);margin-top:2px}
+.why{font-size:14px;color:var(--mute);margin-top:2px}
 .day{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .day h3{margin:0 0 6px;font-size:16px}
 .blk{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 10px;padding:7px 0;border-top:1px solid var(--line);align-items:start}
