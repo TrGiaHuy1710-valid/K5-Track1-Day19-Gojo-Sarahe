@@ -132,7 +132,7 @@ Cả 3 cùng phục vụ một người dùng (sinh viên điều phối nhóm d
 
 ## 5. Dữ liệu kiểm thử & Bài học
 
-> Các phiên thử dùng bộ prototype **P1/P2/P3 của Huy** ([prototype/03924/](prototype/03924/README.md)). Phiên 2 và 3 đang chờ Huy điền.
+> Các phiên thử dùng bộ prototype **P1/P2/P3 của Huy** ([prototype/03924/](prototype/03924/README.md)). Trong các phiếu, A = P1, B = P2, C = P3. Phiên 2 và 3 chỉ kéo dài khoảng 10 phút và không ghi số liệu.
 
 **Tóm tắt từng phiên** (mỗi người dẫn tự viết, chi tiết trong file phiếu):
 
@@ -142,13 +142,24 @@ Cả 3 cùng phục vụ một người dùng (sinh viên điều phối nhóm d
   - **Breakdown:** tưởng nút tick là để thêm thành việc, hoá ra là để đánh dấu hoàn thành việc.
   - **Kiểm tra và kiểm soát:** có xem nguồn và tin gốc; chưa ưng thì sửa và bỏ. Hoàn hỏi 1 lần, về nút "Chốt kế hoạch" để xuất ra Google Calendar.
   - **Chọn P2:** AI lọc ra các việc, chỉ cần chọn Giữ hoặc Bỏ là ra việc. Có những mục AI phân loại có thể không phải là việc.
-- **Phiên 2 (Huy, Tâm):** …
-- **Phiên 3 (Huy, P-03924-2):** …
+- **Phiên 2 (Huy, Tâm), 10h ngày 3/12, thứ tự P2 → P3 → P1, khoảng 10 phút:** [prototype-feedback-03924.md](prototype-feedback-03924.md)
+  - **Breakdown:** Huy phải giải thích kỹ cách dùng thì Tâm mới làm tiếp được. Tâm nói giao diện đơn giản, dễ dùng, nhưng dùng thì hơi khó.
+  - **Chọn P3:** vì trực quan.
+  - **Ngược dự đoán:** README của Huy đoán Tâm hợp P2.
+  - **Không ghi:** First Action, kiểm tra nguồn, số liệu.
+- **Phiên 3 (Huy, P-03924-2), ngày 3/12, thứ tự P3 → P1 → P2, khoảng 10 phút:** [prototype-feedback-03924.md](prototype-feedback-03924.md)
+  - **Bối cảnh:** tester đã quen Microsoft To Do.
+  - **Chọn P3:** đánh giá tốt.
+  - **Ngược dự đoán:** README của Huy đoán người này hợp P1. P3 cũng là bản thử đầu tiên trong phiên này.
+  - **Không ghi:** First Action, chỗ khựng, kiểm tra nguồn, số liệu.
 
 **Bảng tổng hợp 3 phiên:** [group-feedback-synthesis.md](group-feedback-synthesis.md), mục 6.3.
 
 - **Next Change (đúng một):** Sửa nút tick, để người dùng không hiểu nhầm nút "hoàn thành việc" thành nút "thêm thành việc".
-- **Dữ kiện dẫn tới quyết định:** Phiên 1, Hoàn hiểu nhầm đúng chỗ này. Phiên 2, 3: …
+- **Dữ kiện dẫn tới quyết định:**
+  - **Phiên 1:** Hoàn hiểu nhầm đúng chỗ này.
+  - **Phiên 2, 3:** không ghi thao tác từng bước, nên không xác nhận cũng không bác bỏ lỗi nút tick.
+  - **Phiên 2 có thêm một tín hiệu cùng hướng:** Tâm cần được giải thích kỹ mới dùng được. Giao diện chưa tự giải thích được thao tác.
 - **Still Unproven:** Hoàn có thật sự bị sót việc khi gom từ chat nhóm không (ẩn số Chặng 1). Hoàn phải lục nhiều app, nhưng chưa thấy một việc cụ thể nào đã bị sót.
 
 ---

@@ -102,18 +102,19 @@ Theo timeline chuẩn 20 phút của Chặng 6 (xem mục 6.2 bên dưới). Kh�
 
 | Nội dung | Feedback 1 (Hoàn) | Feedback 2 (Tâm) | Feedback 3 (P-03924-2) | Pattern hoặc điểm đối lập |
 |---|---|---|---|---|
-| **First Action** | | | | |
-| **Major Breakdown** | | | | |
-| **Control Taken** | | | | |
-| **Selected Option** | Option … | Option … | Option … | |
-| **Key Trade-off** | | | | |
-| **Bắt được việc survey bị sót?** (ẩn số Chặng 1) | A: … / B: … / C: … | | | |
+| **First Action** | Ở P1 bấm "Thành việc" đầu tiên, rồi đọc tin nhắn trong nhóm | Không ghi | Không ghi | Chỉ phiên 1 có ghi, chưa so sánh được |
+| **Major Breakdown** | Tưởng nút tick là để thêm thành việc, hoá ra là để đánh dấu hoàn thành việc | Huy phải giải thích kỹ cách dùng. Tâm nói giao diện đơn giản, dễ dùng, nhưng dùng thì hơi khó | Không ghi | Ở 2/3 phiên, thao tác không tự giải thích được (nút tick; cách dùng nói chung). Ở phiên 2, "dễ nhìn" và "dễ dùng" tách nhau |
+| **Control Taken** | Xem nguồn và tin gốc; chưa ưng thì sửa và bỏ. Hỏi 1 lần về nút "Chốt kế hoạch" | Không ghi | Không ghi | Chỉ phiên 1 có ghi |
+| **Selected Option** | Option B (P2) | Option C (P3) | Option C (P3) | 2 người chọn C, 1 người chọn B. Cả 3 đều chọn khác dự đoán "hợp với ai" trong README của Huy (Hoàn → P3, Tâm → P2, P-03924-2 → P1) |
+| **Key Trade-off** | Chấp nhận AI có thể xếp nhầm mục không phải việc, để chỉ cần Giữ hoặc Bỏ | Chấp nhận phải học cách dùng (hơi khó), để có cách trình bày trực quan | Không ghi. Tester đã quen Microsoft To Do | Người quen To Do đánh giá tốt; Tâm cần hướng dẫn. Độ dễ dùng có thể phụ thuộc vào việc đã quen To Do |
+| **Bắt được việc survey bị sót?** (ẩn số Chặng 1) | P1: không ghi / P2: không ghi / P3: không ghi | Không ghi | Không ghi | Chưa phiên nào trả lời được ẩn số này |
 
 **Quyết định của cả nhóm:**
 - **Đúng MỘT Next Change:** Sửa nút tick, để người dùng không hiểu nhầm nút "hoàn thành việc" thành nút "thêm thành việc".
 - **Dữ kiện từ 3 phiên dẫn tới quyết định này:**
   - Phiên 1 (Hoàn): tưởng nút tick là để thêm thành việc, hoá ra là để đánh dấu hoàn thành việc.
-  - Phiên 2, 3: …
+  - Phiên 2 (Tâm): không ghi thao tác từng bước, nên không xác nhận cũng không bác bỏ lỗi nút tick. Tâm cần được giải thích kỹ mới dùng được, cùng hướng với phiên 1: giao diện chưa tự giải thích được thao tác.
+  - Phiên 3 (P-03924-2): không ghi thao tác từng bước, không có dữ kiện về nút tick.
 - **Điều vẫn chưa chứng minh được sau 3 phiên:** Hoàn có thật sự bị sót việc khi gom từ chat nhóm không (ẩn số Chặng 1). Phiên 1 cho thấy Hoàn phải lục nhiều app, nhưng chưa thấy một việc cụ thể nào đã bị sót.
 
 ### 6.4 Cách đọc kết quả (nhóm thống nhất **trước** khi thử, để không giải thích theo ý mình sau khi thử)
