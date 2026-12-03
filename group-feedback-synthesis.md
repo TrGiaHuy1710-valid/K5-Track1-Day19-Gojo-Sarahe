@@ -114,7 +114,7 @@ Theo timeline chuẩn 20 phút của Chặng 6 (xem mục 6.2 bên dưới). Kh�
 - **Dữ kiện từ 3 phiên dẫn tới quyết định này:**
   - Phiên 1 (Hoàn): tưởng nút tick là để thêm thành việc, hoá ra là để đánh dấu hoàn thành việc.
   - Phiên 2, 3: …
-- **Điều vẫn chưa chứng minh được sau 3 phiên:** …
+- **Điều vẫn chưa chứng minh được sau 3 phiên:** Hoàn có thật sự bị sót việc khi gom từ chat nhóm không (ẩn số Chặng 1). Phiên 1 cho thấy Hoàn phải lục nhiều app, nhưng chưa thấy một việc cụ thể nào đã bị sót.
 
 ### 6.4 Cách đọc kết quả (nhóm thống nhất **trước** khi thử, để không giải thích theo ý mình sau khi thử)
 

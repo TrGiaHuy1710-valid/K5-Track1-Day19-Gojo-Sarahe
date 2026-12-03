@@ -108,4 +108,4 @@ Phiên này không ghi lại số liệu.
 1. **OBSERVED** (nguyên văn hoặc thao tác, không suy đoán): Ở P1, Hoàn bấm "Thành việc" đầu tiên rồi đọc tin nhóm. Hoàn hiểu nhầm nút tick là "thêm thành việc", thật ra là "hoàn thành việc". Hoàn có xem nguồn và tin gốc; chưa ưng thì sửa và bỏ. Hoàn hỏi về "Chốt kế hoạch" để xuất ra Google Calendar. Hoàn chọn P2 vì AI lọc sẵn, chỉ cần Giữ hoặc Bỏ.
 2. **INTERPRETED** (nhóm đoán vì sao): P2 rất tiện lợi vì người dùng chỉ cần trả lời "có" hoặc "không phải việc" là tạo được danh sách công việc.
 3. **DECIDED — NEXT CHANGE** (đề xuất từ phiên này): **Sửa nút tick.** Hoàn tưởng nút tick là để thêm thành việc, nhưng thật ra nút đó đánh dấu hoàn thành việc. Ngoài chỗ này, Phong thấy luồng hiện tại đã khá tối ưu.
-4. **STILL UNPROVEN** (chưa đủ dữ liệu sau 1 người):
+4. **STILL UNPROVEN** (chưa đủ dữ liệu sau 1 người): Hoàn có thật sự bị sót việc khi gom từ chat nhóm không. Đây là ẩn số đã nêu ở Chặng 1 và phiên này vẫn chưa trả lời được.
