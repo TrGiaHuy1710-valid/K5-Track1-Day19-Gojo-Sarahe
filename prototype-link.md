@@ -3,9 +3,9 @@
 | Option | Link |
 |---|---|
 | A, B, C (một link, chọn thứ tự thử ở màn hình đầu) | **https://claude.ai/artifact/MPJWue5EoNN49A6DrbbQEZ** (đã mở "Anyone with the link") |
-| Dự phòng không cần mạng | Tải repo, mở [prototype/index.html](prototype/index.html) bằng trình duyệt |
+| Dự phòng không cần mạng | Tải repo, mở [prototype/04090/index.html](prototype/04090/index.html) bằng trình duyệt |
 
-> Cả 3 option A, B, C đã có trong cùng một link.
+> Cả 3 option A, B, C đã có trong cùng một link. Mã nguồn nằm trong thư mục mã học viên của Phong: [prototype/04090/](prototype/04090/index.html).
 >
 > Huy có thêm một bộ prototype khám phá riêng (P1/P2/P3, lập kế hoạch tuần) ở [prototype/03924/](prototype/03924/README.md). Bộ này **không** thuộc bộ A/B/C dùng để kiểm thử.
 
@@ -15,7 +15,7 @@
 
 ### 4.1 Prototype và phân vai
 
-- **File:** [prototype/index.html](prototype/index.html). Là HTML/CSS/JS chạy thẳng trên trình duyệt, không cần backend, không gọi API.
+- **File:** [prototype/04090/index.html](prototype/04090/index.html). Là HTML/CSS/JS chạy thẳng trên trình duyệt, không cần backend, không gọi API.
 - **Link:** https://claude.ai/artifact/MPJWue5EoNN49A6DrbbQEZ (Phong đã mở chia sẻ "Anyone with the link").
 - Nhóm có 2 người nên 3 option được chia như sau:
 
@@ -61,6 +61,18 @@
   - số việc đã gửi
 
   Phần đủ việc / đúng hạn / mục thừa thì chấm tay bằng [fixture/answer-key.md](fixture/answer-key.md).
+
+### Giao diện v2 (3/12, trước buổi thử)
+
+Phong làm lại giao diện cho dễ đọc và dễ bấm hơn. **Luồng bấm, câu chữ của nút, fixture và kết quả AI dựng sẵn giữ nguyên**, nên kịch bản Chặng 5 và Annotation 4.4 vẫn đúng.
+- **Sáng / tối:** nút ở góc trên. Trình duyệt nhớ lựa chọn cho lần mở sau.
+- **Thanh tiến độ A/B/C** ở đầu trang: option đang làm, option đã xong.
+- **Avatar theo màu từng người** trong tin nhắn và trong trích dẫn nguồn, như app chat thật. Không người nào được tô nổi hơn người khác, kể cả anh Khôi, để A không dễ hơn thực tế.
+- **Animation:**
+  - Dùng chung một kiểu cho cả A, B và C: chuyển màn hình mờ dần, thẻ hiện dần lần lượt, vòng sáng khi bấm Giữ/Bỏ/tick, dấu tích tự vẽ khi gửi.
+  - Mỗi thẻ chỉ chạy hiệu ứng lần đầu xuất hiện.
+  - Tắt hết nếu máy bật "giảm chuyển động".
+- **Sửa số liệu cho người điều phối:** "mở chat gốc" và "mở tin AI bỏ qua" giờ được đếm khi tester bấm mở, không đếm lại khi trang vẽ lại.
 
 ### 4.3 Option A trong prototype
 
@@ -119,7 +131,7 @@ Cơ chế, theo Chặng 2 và 3:
 - [x] Cùng màn hình 1, cùng màn hình 3, cùng fixture, cùng giao diện; chỉ màn hình 2 khác nhau
 - [x] Có điểm phục hồi nhìn thấy được và có đường reset
 - [x] Đủ A, B, C trong cùng một link. Đã chạy thử luồng bấm cả 3 option (bằng script và trên trình duyệt, khổ máy tính và điện thoại)
-- [ ] Kiểm tra chéo: Huy bấm thử A, B, C một lượt trước buổi thử
+- [ ] Kiểm tra chéo: Huy bấm thử A, B, C một lượt trước buổi thử (bản giao diện v2)
 - [x] Phong mở chia sẻ link (menu Share), chọn "Anyone with the link"
 
 ---

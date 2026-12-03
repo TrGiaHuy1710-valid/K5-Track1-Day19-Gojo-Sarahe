@@ -66,7 +66,8 @@ Theo timeline chuẩn 20 phút của Chặng 6 (xem mục 6.2 bên dưới). Kh�
 ### 5.5 Trước buổi thử: còn thiếu gì
 
 - [x] **Option A:** đã có trong prototype, đủ A, B, C
-- [ ] Hẹn lịch với tester: Hoàn (đã có liên hệ), cùng 1–2 người cùng vai trò (sinh viên điều phối việc nhóm)
+- [x] Hẹn lịch với tester phiên 1: Hoàn (Phong đã hẹn)
+- [ ] Hẹn lịch với tester phiên 2 và 3: Tâm và P-03924-2 (Huy hẹn)
 - [ ] Mở sẵn Feedback Note của phiên mình (`prototype-feedback-<mã học viên>.md`)
 
 ---
